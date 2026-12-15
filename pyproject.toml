@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cv-builder"
+version = "0.1.0"
+description = "AI CV and resume builder with LLM rewriting, editable output, and skill-gap analysis"
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cv_builder = ["rendering/themes/*/*", "ui/web/*", "ui/web/*/*", "ui/web/*/*/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+markers = [
+    "slow: long-running tests",
+    "requires_chrome: skipped when Chrome is unavailable",
+]

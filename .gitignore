@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Secrets & environment files
+.env
+.env.*
+!example.env
+
+# Local database, sidecars, and reproducible ML data
+data/app.db
+data/app.db-journal
+data/app.db-wal
+data/app.db-shm
+data/ml/*.parquet
+data/eval/
+
+# Models, generated reports, and LLM cache
+models/
+reports/
+.cache/
+
+# Logs and temporary files
+logs/
+*.log*
+*.tmp
+
+# Large demo media (keep .srt tracked)
+docs/demo/*.mp4
+
+# Editors and OS artifacts
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
