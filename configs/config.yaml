@@ -1,0 +1,105 @@
+seed: 42
+
+paths:
+  skills_taxonomy: "configs/skills_taxonomy.json"
+  ml_data_dir: "data/ml"
+  job_fit_model: "models/job_fit/pipeline.joblib"
+  ml_reports_dir: "reports/ml"
+  reports_dir: "reports/eval"
+  eval_sample: "data/eval/sample.jsonl"
+  cache_dir: ".cache/llm"
+  db_path: "data/app.db"
+  log_file: "logs/app.log"
+
+llm:
+  provider: "gemini"
+  cache_enabled: true
+  retries: 1
+  models_cache_ttl_sec: 300
+  assist_timeout_sec: 25
+  assist_retries: 0
+  assist_max_output_tokens: 1536
+  gemini:
+    model: ""
+    preferred_models:
+      - "gemini-3.1-flash-lite"
+      - "gemini-3.5-flash-lite"
+      - "gemini-3.5-flash"
+      - "gemini-3.6-flash"
+      - "gemini-2.5-pro"
+    excluded_tokens:
+      - "gemini-2.5-flash"
+      - "image"
+      - "tts"
+      - "audio"
+      - "live"
+      - "robotics"
+      - "computer-use"
+      - "embedding"
+      - "imagen"
+      - "veo"
+      - "aqa"
+      - "lyria"
+      - "deep-research"
+      - "transcribe"
+      - "whisper"
+    timeout_sec: 45
+    max_output_tokens: 8192
+    temperature: 0.2
+  openrouter:
+    model: ""
+    base_url: "https://openrouter.ai/api/v1"
+    preferred_models:
+      - "google/gemma-4-26b-a4b-it:free"
+      - "google/gemma-4-31b-it:free"
+      - "z-ai/glm-5.3:free"
+      - "nvidia/nemotron-3.5-super-vl:free"
+    exclude_ids:
+      - "openrouter/free"
+    timeout_sec: 45
+    max_output_tokens: 8192
+    temperature: 0.2
+    http_referer: ""
+    app_title: "CV Studio"
+
+ml:
+  dataset_repo: "cnamuangtoun/resume-job-description-fit"
+  cv_folds: 5
+  word_max_features: 20000
+  unigram_max_features: 15000
+  char_max_features: 12000
+  svd_word_components: 96
+  svd_char_components: 48
+  svd_damping_eps: 0.08
+  z_clip_scale: 3.5
+  scalar_boost: 1.8
+  mlp_seeds: 5
+  mlp_hidden_layers: [160, 64]
+  mlp_alpha: 5.0
+  mlp_max_iter: 120
+  hgb_max_iter: 200
+  hgb_max_depth: 4
+  hgb_learning_rate: 0.04
+  hgb_min_samples_leaf: 30
+  hgb_l2_regularization: 4.0
+  calibrator_alpha: 10.0
+  role_match_threshold: 0.25
+  min_jd_chars: 40
+  min_jd_words: 4
+  min_jd_unique_words: 3
+  min_jd_alpha_ratio: 0.55
+  min_jd_known_terms: 3
+  min_jd_vocab_ratio: 0.30
+  min_jd_signal_hits: 2
+
+templates:
+  default: "ats"
+  chrome_path: ""
+
+import:
+  max_pdf_mb: 5
+  max_pdf_pages: 15
+
+eval:
+  sample_size: 12
+  max_error_rate: 0.2
