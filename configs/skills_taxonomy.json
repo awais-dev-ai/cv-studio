@@ -1,0 +1,194 @@
+{
+  "skills": {
+    "Python": ["python3", "py"],
+    "JavaScript": ["js", "ecmascript", "es6"],
+    "TypeScript": ["ts"],
+    "Java": ["java8", "java11", "java17"],
+    "C++": ["cpp", "c plus plus"],
+    "C#": ["csharp", "c-sharp"],
+    "Go": ["golang"],
+    "Rust": ["rustlang"],
+    "Ruby": ["ruby on rails"],
+    "PHP": [],
+    "Swift": [],
+    "Kotlin": [],
+    "Scala": [],
+    "R": ["r programming", "r language"],
+    "SQL": ["structured query language", "tsql", "t-sql", "pl/sql"],
+    "HTML": ["html5"],
+    "CSS": ["css3", "scss", "sass"],
+    "Bash": ["shell scripting", "bash scripting", "zsh"],
+    "React": ["reactjs", "react.js"],
+    "Next.js": ["nextjs"],
+    "Vue.js": ["vuejs", "vue"],
+    "Angular": ["angularjs"],
+    "Svelte": ["sveltekit"],
+    "Tailwind CSS": ["tailwindcss", "tailwind"],
+    "Redux": ["redux toolkit"],
+    "Node.js": ["nodejs", "node"],
+    "Express.js": ["expressjs", "express"],
+    "FastAPI": [],
+    "Django": [],
+    "Flask": [],
+    "Spring Boot": ["spring", "springboot"],
+    ".NET": ["dotnet", "asp.net", "asp.net core"],
+    "GraphQL": [],
+    "REST APIs": ["rest api", "restful", "restful apis", "restful api"],
+    "gRPC": [],
+    "Microservices": ["microservice"],
+    "PostgreSQL": ["postgres", "psql"],
+    "MySQL": ["mariadb"],
+    "SQLite": [],
+    "MongoDB": ["mongo"],
+    "Redis": [],
+    "Elasticsearch": ["opensearch"],
+    "Snowflake": [],
+    "BigQuery": ["google bigquery"],
+    "Redshift": ["amazon redshift"],
+    "DynamoDB": [],
+    "Apache Spark": ["pyspark", "spark"],
+    "Apache Kafka": ["kafka"],
+    "Apache Airflow": ["airflow"],
+    "dbt": ["data build tool"],
+    "ETL": ["elt", "data pipelines", "data pipeline"],
+    "Data Modeling": ["dimensional modeling", "data warehousing", "data warehouse"],
+    "Pandas": [],
+    "NumPy": [],
+    "scikit-learn": ["sklearn"],
+    "PyTorch": ["torch"],
+    "TensorFlow": ["tf", "keras"],
+    "Hugging Face": ["transformers"],
+    "LangChain": [],
+    "Machine Learning": ["ml"],
+    "Deep Learning": ["neural networks"],
+    "Natural Language Processing": ["nlp"],
+    "Computer Vision": ["opencv"],
+    "MLOps": ["mlflow", "kubeflow"],
+    "Statistics": ["statistical analysis", "a/b testing", "ab testing", "hypothesis testing"],
+    "Tableau": [],
+    "Power BI": ["powerbi"],
+    "Looker": [],
+    "Excel": ["microsoft excel", "spreadsheets"],
+    "AWS": ["amazon web services", "ec2", "s3", "lambda"],
+    "Azure": ["microsoft azure"],
+    "GCP": ["google cloud", "google cloud platform"],
+    "Docker": ["containers", "containerization"],
+    "Kubernetes": ["k8s", "helm"],
+    "Terraform": ["infrastructure as code", "iac"],
+    "CI/CD": ["cicd", "github actions", "gitlab ci", "jenkins"],
+    "Linux": ["ubuntu", "unix"],
+    "Git": ["github", "gitlab", "version control"],
+    "Prometheus": [],
+    "Grafana": [],
+    "Datadog": [],
+    "Cybersecurity": ["information security", "infosec", "application security", "appsec"],
+    "OWASP": ["penetration testing", "pentesting"],
+    "IAM": ["oauth", "oauth2", "jwt", "sso"],
+    "Networking": ["tcp/ip", "dns", "http", "load balancing"],
+    "Flutter": ["dart"],
+    "React Native": [],
+    "iOS": ["swiftui", "uikit"],
+    "Android": ["jetpack compose"],
+    "Selenium": [],
+    "Playwright": [],
+    "Cypress": [],
+    "Pytest": ["unit testing", "automated testing", "test automation"],
+    "Jest": [],
+    "QA": ["quality assurance", "manual testing", "regression testing"],
+    "Figma": [],
+    "UI/UX Design": ["ux design", "ui design", "user research", "wireframing", "prototyping"],
+    "Design Systems": ["accessibility", "wcag"],
+    "Product Management": ["product roadmap", "roadmapping", "product strategy", "prd"],
+    "Agile": ["scrum", "kanban", "jira"],
+    "Stakeholder Management": ["cross-functional collaboration"],
+    "Financial Modeling": ["financial analysis", "budgeting", "forecasting", "valuation"],
+    "Accounting": ["gaap", "bookkeeping", "quickbooks"],
+    "SEO": ["search engine optimization", "sem", "google analytics"],
+    "Digital Marketing": ["content marketing", "email marketing", "paid ads", "crm", "hubspot"],
+    "Salesforce": ["crm"],
+    "Communication": ["public speaking", "technical writing", "presentation skills"],
+    "Project Management": ["pmp", "risk management", "resource planning"]
+  },
+  "roles": [
+    {
+      "title": "Software Engineer",
+      "aliases": ["software developer", "swe", "application developer", "programmer"],
+      "skills": ["Python", "JavaScript", "TypeScript", "Java", "SQL", "Git", "REST APIs", "Docker", "CI/CD", "PostgreSQL", "Pytest", "Linux", "Microservices", "AWS"]
+    },
+    {
+      "title": "Backend Engineer",
+      "aliases": ["backend developer", "server-side engineer", "api developer"],
+      "skills": ["Python", "Java", "Go", "Node.js", "FastAPI", "Django", "Spring Boot", "PostgreSQL", "Redis", "REST APIs", "GraphQL", "Docker", "Kubernetes", "Microservices", "AWS", "CI/CD"]
+    },
+    {
+      "title": "Frontend Engineer",
+      "aliases": ["frontend developer", "ui engineer", "web developer"],
+      "skills": ["JavaScript", "TypeScript", "React", "Next.js", "HTML", "CSS", "Tailwind CSS", "Redux", "REST APIs", "GraphQL", "Jest", "Playwright", "Git", "Design Systems"]
+    },
+    {
+      "title": "Full Stack Engineer",
+      "aliases": ["full stack developer", "fullstack engineer", "fullstack developer"],
+      "skills": ["TypeScript", "JavaScript", "React", "Next.js", "Node.js", "Python", "PostgreSQL", "MongoDB", "REST APIs", "Docker", "AWS", "CI/CD", "Git", "Tailwind CSS"]
+    },
+    {
+      "title": "Data Engineer",
+      "aliases": ["analytics engineer", "etl developer", "big data engineer", "data platform engineer"],
+      "skills": ["Python", "SQL", "Apache Spark", "Apache Airflow", "Apache Kafka", "dbt", "PostgreSQL", "Snowflake", "BigQuery", "ETL", "Data Modeling", "AWS", "Docker", "Terraform"]
+    },
+    {
+      "title": "Data Scientist",
+      "aliases": ["applied scientist", "quantitative analyst", "research scientist"],
+      "skills": ["Python", "SQL", "R", "Pandas", "NumPy", "scikit-learn", "PyTorch", "Machine Learning", "Statistics", "Deep Learning", "Natural Language Processing", "Tableau", "AWS", "Git"]
+    },
+    {
+      "title": "Machine Learning Engineer",
+      "aliases": ["ml engineer", "ai engineer", "llm engineer", "mlops engineer"],
+      "skills": ["Python", "PyTorch", "TensorFlow", "Hugging Face", "scikit-learn", "Machine Learning", "Deep Learning", "Natural Language Processing", "MLOps", "FastAPI", "Docker", "Kubernetes", "AWS", "SQL", "LangChain"]
+    },
+    {
+      "title": "Data Analyst",
+      "aliases": ["business intelligence analyst", "bi analyst", "business analyst", "reporting analyst"],
+      "skills": ["SQL", "Python", "Excel", "Tableau", "Power BI", "Looker", "Pandas", "Statistics", "Data Modeling", "PostgreSQL", "BigQuery", "Communication"]
+    },
+    {
+      "title": "DevOps Engineer",
+      "aliases": ["site reliability engineer", "sre", "cloud engineer", "platform engineer", "infrastructure engineer"],
+      "skills": ["AWS", "Azure", "GCP", "Docker", "Kubernetes", "Terraform", "CI/CD", "Linux", "Bash", "Python", "Prometheus", "Grafana", "Networking", "Git", "Datadog"]
+    },
+    {
+      "title": "Cybersecurity Engineer",
+      "aliases": ["security engineer", "soc analyst", "information security analyst", "penetration tester"],
+      "skills": ["Cybersecurity", "OWASP", "IAM", "Networking", "Linux", "Python", "Bash", "AWS", "Docker", "Kubernetes", "CI/CD", "Datadog"]
+    },
+    {
+      "title": "Mobile Developer",
+      "aliases": ["ios developer", "android developer", "flutter developer", "react native developer"],
+      "skills": ["Swift", "Kotlin", "Flutter", "React Native", "iOS", "Android", "TypeScript", "REST APIs", "GraphQL", "Git", "CI/CD", "SQLite"]
+    },
+    {
+      "title": "QA Engineer",
+      "aliases": ["quality assurance engineer", "sdet", "test automation engineer", "qa analyst"],
+      "skills": ["QA", "Playwright", "Cypress", "Selenium", "Pytest", "Jest", "Python", "JavaScript", "REST APIs", "SQL", "CI/CD", "Git", "Agile"]
+    },
+    {
+      "title": "Product Manager",
+      "aliases": ["technical product manager", "product owner", "associate product manager"],
+      "skills": ["Product Management", "Agile", "Stakeholder Management", "SQL", "Statistics", "Communication", "UI/UX Design", "Figma", "Tableau", "Project Management"]
+    },
+    {
+      "title": "UI/UX Designer",
+      "aliases": ["product designer", "ux designer", "interaction designer", "ux researcher"],
+      "skills": ["Figma", "UI/UX Design", "Design Systems", "HTML", "CSS", "Communication", "Stakeholder Management", "Agile", "Product Management"]
+    },
+    {
+      "title": "Financial Analyst",
+      "aliases": ["finance analyst", "investment analyst", "accountant", "fp&a analyst"],
+      "skills": ["Financial Modeling", "Accounting", "Excel", "SQL", "Power BI", "Tableau", "Statistics", "Python", "Communication"]
+    },
+    {
+      "title": "Digital Marketing Specialist",
+      "aliases": ["marketing manager", "growth marketer", "seo specialist", "performance marketer"],
+      "skills": ["Digital Marketing", "SEO", "Excel", "Statistics", "Communication", "Tableau", "Salesforce", "Project Management"]
+    }
+  ]
+}
