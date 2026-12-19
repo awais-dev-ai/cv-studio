@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ view.name }} — Resume</title>
+  <meta name="description" content="ATS-friendly resume for {{ view.name }}.">
+  <style>{{ style_css | safe }}</style>
+</head>
+<body>
+
+  <header id="resume-header">
+    <h1>{{ view.name }}</h1>
+    {% if view.label %}<p class="title">{{ view.label }}</p>{% endif %}
+    {% if view.contact %}
+    <p class="contact-line">
+      {% for item in view.contact %}{% if item.href %}<a href="{{ item.href }}">{{ item.text }}</a>{% else %}{{ item.text }}{% endif %}{% if not loop.last %} &nbsp;|&nbsp; {% endif %}{% endfor %}
+    </p>
+    {% endif %}
+  </header>
+
+  <main>
+    {% if view.summary %}
+    <section id="summary" aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Summary</h2>
+      <p>{{ view.summary }}</p>
+    </section>
+    {% endif %}
+
+    {% if view.experience %}
+    <section id="experience" aria-labelledby="experience-heading">
+      <h2 id="experience-heading">Experience</h2>
+      {% for entry in view.experience %}
+      <article class="entry">
+        <h3>{{ entry.position }}{% if entry.org %}, {{ entry.org }}{% endif %}{% if entry.location %} — {{ entry.location }}{% endif %}</h3>
+        {% if entry.dates %}<p class="entry-date">{{ entry.dates }}</p>{% endif %}
+        {% if entry.description %}<p>{{ entry.description }}</p>{% endif %}
+        {% if entry.bullets %}
+        <ul>
+          {% for bullet in entry.bullets %}<li>{{ bullet }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if view.education %}
+    <section id="education" aria-labelledby="education-heading">
+      <h2 id="education-heading">Education</h2>
+      {% for entry in view.education %}
+      <article class="entry">
+        <h3>{{ entry.position }}{% if entry.org %} — {{ entry.org }}{% endif %}</h3>
+        {% if entry.dates %}<p class="entry-date">{{ entry.dates }}</p>{% endif %}
+      </article>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if view.skills %}
+    <section id="skills" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Skills</h2>
+      <p>{{ view.skills | join(", ") }}</p>
+    </section>
+    {% endif %}
+
+    {% if view.projects %}
+    <section id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Projects</h2>
+      {% for entry in view.projects %}
+      <article class="entry">
+        <h3>{{ entry.position }}</h3>
+        {% if entry.description %}<p>{{ entry.description }}</p>{% endif %}
+        {% if entry.bullets %}
+        <ul>
+          {% for bullet in entry.bullets %}<li>{{ bullet }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if view.certifications %}
+    <section id="certifications" aria-labelledby="certifications-heading">
+      <h2 id="certifications-heading">Certifications</h2>
+      {% for entry in view.certifications %}
+      <article class="entry">
+        <h3>{{ entry.position }}{% if entry.org %} — {{ entry.org }}{% endif %}</h3>
+        {% if entry.dates %}<p class="entry-date">{{ entry.dates }}</p>{% endif %}
+      </article>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if view.languages %}
+    <section id="languages" aria-labelledby="languages-heading">
+      <h2 id="languages-heading">Languages</h2>
+      <p>{% for language in view.languages %}{{ language.name }}{% if language.level %} ({{ language.level }}){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+    </section>
+    {% endif %}
+
+    {% for extra in view.extras %}
+    <section class="custom-section" aria-label="{{ extra.title }}">
+      <h2>{{ extra.title }}</h2>
+      {% if extra.lines %}
+      <ul>
+        {% for line in extra.lines %}<li>{{ line }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </section>
+    {% endfor %}
+  </main>
+
+</body>
+</html>
