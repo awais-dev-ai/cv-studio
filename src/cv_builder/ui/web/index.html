@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV Studio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b2119'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-size='14' font-weight='700' text-anchor='middle' fill='%2364d8b0'%3ECV%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/tokens.css?v=2" />
+  <link rel="stylesheet" href="css/components.css?v=2" />
+  <link rel="stylesheet" href="css/layout.css?v=3" />
+</head>
+<body>
+  <div id="auth-screen" class="auth-screen">
+    <form id="auth-form" class="auth-card" novalidate>
+      <div class="brand auth-brand">
+        <div class="brand-mark" aria-hidden="true">CV</div>
+        <div class="brand-text">
+          <span class="brand-title">CV Studio</span>
+          <span class="brand-sub">Resume &amp; skill-fit workspace</span>
+        </div>
+      </div>
+      <div class="auth-tabs">
+        <button type="button" class="ghost-btn active" id="tab-login" aria-pressed="true">Sign in</button>
+        <button type="button" class="ghost-btn" id="tab-signup" aria-pressed="false">Create account</button>
+      </div>
+      <div class="field"><label for="auth-email">Email</label><input id="auth-email" type="email" class="text-input" autocomplete="email" maxlength="254" required placeholder="you@example.com" /></div>
+      <div class="field hidden" id="auth-name-field"><label for="auth-name">Full name</label><input id="auth-name" type="text" class="text-input" autocomplete="name" maxlength="120" placeholder="e.g. Ayesha Khan" /></div>
+      <div class="field"><label for="auth-password" id="auth-password-label">Password</label><input id="auth-password" type="password" class="text-input" autocomplete="current-password" maxlength="1024" required /></div>
+      <div class="error-banner" id="auth-error" role="alert"></div>
+      <button type="submit" class="primary-btn full-width" id="auth-submit-btn">Sign in</button>
+    </form>
+  </div>
+
+  <div class="app-shell hidden" id="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">CV Studio</span>
+          <span class="brand-sub" id="active-view-label">Dashboard</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="meta-badge" id="user-badge"></span>
+        <button class="status-pill" id="provider-status-pill" type="button" title="Click to open Settings">
+          <span class="status-dot" id="provider-dot"></span>
+          <span id="provider-status-text">Checking provider...</span>
+        </button>
+        <button class="ghost-btn" id="open-settings-btn" type="button" title="Settings (Ctrl+,)">Settings</button>
+        <button class="ghost-btn" id="logout-btn" type="button">Log out</button>
+      </div>
+    </header>
+
+    <aside class="nav-rail" aria-label="Workspace navigation">
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="dashboard" type="button" title="Dashboard" aria-current="page">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          <span>Dashboard</span><kbd>Alt+1</kbd>
+        </button>
+        <button class="nav-item" data-view="import" type="button" title="Import &amp; AI rewrite">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Import</span><kbd>Alt+2</kbd>
+        </button>
+        <button class="nav-item" data-view="editor" type="button" title="CV Editor">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Editor</span><kbd>Alt+3</kbd>
+        </button>
+        <button class="nav-item" data-view="job-fit" type="button" title="Job fit">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          <span>Job fit</span><kbd>Alt+4</kbd>
+        </button>
+        <button class="nav-item" data-view="preview" type="button" title="Preview &amp; export">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>Preview</span><kbd>Alt+5</kbd>
+        </button>
+      </nav>
+      <div class="nav-footer">
+        <div class="nav-hint-row"><span>Switch views</span><kbd>Alt+1–5</kbd></div>
+        <div class="nav-hint-row"><span>Settings</span><kbd>Ctrl+,</kbd></div>
+      </div>
+    </aside>
+
+    <main class="workspace" aria-label="CV workspace">
+      <section class="view active" id="view-dashboard">
+        <div class="pane pane-wide">
+          <div class="pane-header">
+            <div><span class="eyebrow">Workspace</span><h2 id="dashboard-greeting">Dashboard</h2></div>
+            <div class="toolbar-group">
+              <button class="primary-btn" id="dash-import-btn" type="button">Import &amp; Improve with AI</button>
+              <button class="ghost-btn" id="new-blank-cv-btn" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>New blank CV</button>
+            </div>
+          </div>
+          <div id="dashboard-stats" class="kpi-grid"></div>
+          <div id="dashboard-active" class="active-cv-card hidden"></div>
+          <div class="section-bar">
+            <h3>Your saved CVs</h3>
+            <input id="versions-search" type="search" class="text-input search-input hidden" placeholder="Search by title or role..." aria-label="Search saved CVs" />
+          </div>
+          <div id="versions-list"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-import">
+        <div class="pane pane-narrow">
+          <div class="pane-header">
+            <div><span class="eyebrow">Step 1</span><h2>Import &amp; AI rewrite</h2></div>
+            <div class="toolbar-group">
+              <input id="upload-cv-input" type="file" accept=".pdf,application/pdf" class="hidden" />
+              <button class="ghost-btn" id="upload-cv-btn" type="button">Upload PDF</button>
+              <button class="ghost-btn" id="load-template-btn" type="button">Load template</button>
+              <button class="ghost-btn" id="load-sample-btn" type="button">Load sample</button>
+            </div>
+          </div>
+          <label class="sr-only" for="source-text">Paste your current CV</label>
+          <textarea id="source-text" class="code-textarea import-textarea" placeholder="Paste your full CV here, including contact details, experience, skills, and education..."></textarea>
+          <p class="field-help" id="source-count">Paste your CV or upload a PDF (at least 50 characters).</p>
+          <div class="field">
+            <label for="import-target-role">Target role (optional)</label>
+            <input id="import-target-role" type="text" class="text-input" placeholder="e.g. Senior Data Engineer" />
+          </div>
+          <div class="error-banner" id="build-error" role="alert"></div>
+          <div class="pane-actions">
+            <button class="primary-btn" id="improve-cv-btn" type="button">Improve with AI</button>
+          </div>
+          <div id="stream-panel" class="progress-panel hidden" role="status" aria-live="polite">
+            <div class="progress-panel-heading">
+              <h3>Preparing your CV</h3>
+              <div class="toolbar-group">
+                <span id="stream-elapsed" class="loading-elapsed" aria-live="off"></span>
+                <button class="ghost-btn btn-sm" id="cancel-stream-btn" type="button">Cancel</button>
+              </div>
+            </div>
+            <div class="loading-mark progress-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <p id="stream-stage" class="progress-stage">Reading your CV details...</p>
+            <div class="progress-track" aria-hidden="true"><div id="stream-bar" class="progress-bar"></div></div>
+            <ul id="stream-steps" class="stream-steps">
+              <li data-step="read" data-state="active"><span class="step-dot" aria-hidden="true"></span><span>Reading your CV</span></li>
+              <li data-step="organize" data-state="pending"><span class="step-dot" aria-hidden="true"></span><span>Organizing sections &amp; experience</span></li>
+              <li data-step="polish" data-state="pending"><span class="step-dot" aria-hidden="true"></span><span>Polishing wording &amp; summary</span></li>
+              <li data-step="verify" data-state="pending"><span class="step-dot" aria-hidden="true"></span><span>Checking details &amp; accuracy</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-editor">
+        <div class="pane pane-narrow">
+          <div class="editor-toolbar">
+            <div class="toolbar-group">
+              <input id="cv-version-title" type="text" class="text-input title-input" maxlength="120" placeholder="Untitled CV" aria-label="Version title" disabled />
+              <span class="key-badge hidden" id="save-status-badge" data-state="ready">Saved</span>
+            </div>
+            <div class="toolbar-group">
+              <button class="ghost-btn hidden" id="view-source-btn" type="button">Original CV</button>
+              <button class="ghost-btn" id="close-cv-btn" type="button" disabled><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>Close CV</button>
+              <button class="primary-btn" id="save-version-btn" type="button" disabled>Save version</button>
+              <button class="ghost-btn" id="editor-preview-btn" type="button" disabled>Preview<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+            </div>
+          </div>
+
+          <div id="editor-assist-bar" class="assist-bar hidden">
+            <input id="target-role" type="text" class="text-input role-input" placeholder="Target role for AI tips (e.g. Data Engineer)" aria-label="Target role" disabled />
+            <div class="toolbar-group">
+              <button class="ghost-btn" id="suggest-skills-btn" type="button" disabled>Suggest skills</button>
+              <button class="ghost-btn" id="improve-clarity-btn" type="button" disabled>Review wording</button>
+            </div>
+          </div>
+
+          <div class="error-banner" id="editor-error" role="alert"></div>
+          <div id="build-alerts" class="alert-box hidden" role="status"></div>
+          <div id="cv-completeness" class="info-bar hidden" role="status"></div>
+          <div id="assist-panel" class="editor-section hidden"></div>
+
+          <nav id="editor-section-nav" class="section-nav hidden" aria-label="Jump to CV section">
+            <button type="button" class="chip chip-action" data-jump="sec-basics">Basics</button>
+            <button type="button" class="chip chip-action" data-jump="sec-education">Education</button>
+            <button type="button" class="chip chip-action" data-jump="sec-work">Experience</button>
+            <button type="button" class="chip chip-action" data-jump="sec-projects">Projects</button>
+            <button type="button" class="chip chip-action" data-jump="sec-certifications">Certifications</button>
+            <button type="button" class="chip chip-action" data-jump="sec-achievements">Achievements</button>
+          </nav>
+
+          <div id="editor-empty" class="empty-card">
+            <h3>No CV open</h3>
+            <p>Import an existing CV to improve with AI, start a blank CV, or open one from Dashboard.</p>
+            <div class="toolbar-group empty-actions">
+              <button class="primary-btn" id="empty-import-btn" type="button">Import &amp; Improve with AI</button>
+              <button class="ghost-btn" id="empty-blank-btn" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>New blank CV</button>
+            </div>
+          </div>
+
+          <div id="editor-container" class="editor-container hidden">
+            <div class="editor-section" id="sec-basics">
+              <h3>Basics</h3>
+              <div class="grid-2">
+                <div class="field"><label for="cv-name">Full name *</label><input type="text" id="cv-name" class="text-input" autocomplete="name" /><span class="inline-error" id="cv-name-error" role="alert"></span></div>
+                <div class="field"><label for="cv-label">Headline / role</label><input type="text" id="cv-label" class="text-input" /></div>
+                <div class="field"><label for="cv-email">Email</label><input type="email" id="cv-email" class="text-input" autocomplete="email" /><span class="inline-error" id="cv-email-error" role="alert"></span></div>
+                <div class="field"><label for="cv-phone">Phone</label><input type="tel" id="cv-phone" class="text-input" autocomplete="tel" /></div>
+                <div class="field"><label for="cv-location">Location</label><input type="text" id="cv-location" class="text-input" autocomplete="address-level2" /></div>
+                <div class="field"><label for="cv-url">Portfolio / LinkedIn URL</label><input type="url" id="cv-url" class="text-input" /></div>
+              </div>
+              <div class="field"><label for="cv-summary">Professional summary</label><textarea id="cv-summary" class="text-area-sm"></textarea></div>
+              <div class="field"><label for="cv-skills">Skills (comma-separated)</label><input type="text" id="cv-skills" class="text-input" /></div>
+            </div>
+            <div class="editor-section" id="sec-education"><div class="pane-header"><h3>Education</h3><button type="button" class="ghost-btn" data-add="education"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div><div id="education-list"></div></div>
+            <div class="editor-section" id="sec-work"><div class="pane-header"><h3>Experience &amp; internships</h3><button type="button" class="ghost-btn" data-add="work"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div><div id="work-list"></div></div>
+            <div class="editor-section" id="sec-projects"><div class="pane-header"><h3>Projects</h3><button type="button" class="ghost-btn" data-add="projects"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div><div id="projects-list"></div></div>
+            <div class="editor-section" id="sec-certifications"><div class="pane-header"><h3>Certifications</h3><button type="button" class="ghost-btn" data-add="certifications"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div><div id="certifications-list"></div></div>
+            <div class="editor-section" id="sec-achievements"><div class="pane-header"><h3>Achievements</h3><button type="button" class="ghost-btn" data-add="achievements"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button></div><div id="achievements-list"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-job-fit">
+        <div class="split-pane">
+          <div class="pane pane-left">
+            <div class="pane-header"><div><span class="eyebrow">Target role</span><h2>Job description</h2></div></div>
+            <label class="sr-only" for="job-description">Target job description</label>
+            <textarea id="job-description" class="code-textarea" placeholder="Paste the target job description here to compare required skills against your CV..."></textarea>
+            <div class="error-banner" id="job-error" role="alert"></div>
+            <div class="pane-actions"><button class="primary-btn" id="analyze-fit-btn" type="button">Analyze fit</button></div>
+          </div>
+          <div class="pane pane-right">
+            <div class="pane-header"><div><span class="eyebrow">Analysis</span><h2>Skill match</h2></div></div>
+            <div id="gap-empty" class="empty-card"><h3>Ready to analyze</h3><p>Paste a job description and click <strong>Analyze fit</strong> to see matched and missing skills.</p></div>
+            <div id="gap-results" class="hidden">
+              <div class="metrics-row">
+                <div class="metric-box"><span class="metric-label">Match score</span><strong id="gap-score">0%</strong></div>
+                <div class="metric-box"><span class="metric-label">Found</span><strong id="gap-found-count">0</strong></div>
+                <div class="metric-box"><span class="metric-label">Missing</span><strong id="gap-missing-count">0</strong></div>
+              </div>
+              <div class="skills-group"><h4>In your CV</h4><div id="gap-present-list" class="chip-list"></div></div>
+              <div class="skills-group"><h4>Missing for this role</h4><div id="gap-missing-list" class="chip-list"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-preview">
+        <div class="preview-layout">
+          <div class="preview-toolbar">
+            <div class="toolbar-group">
+              <button class="ghost-btn" id="back-to-editor-btn" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Editor</button>
+              <label for="template-select">Template</label>
+              <select id="template-select" class="select-input"></select>
+            </div>
+            <div class="toolbar-group">
+              <button class="primary-btn" id="export-pdf-btn" type="button" disabled>Download PDF</button>
+              <button class="ghost-btn" id="export-docx-btn" type="button" disabled>Download DOCX</button>
+            </div>
+          </div>
+          <div class="preview-stage">
+            <div class="error-banner" id="preview-error" role="alert"></div>
+            <div id="preview-empty" class="empty-card"><h3>Nothing to preview</h3><p>Create or import a CV first, then return here to preview and export.</p></div>
+            <iframe id="preview-frame" class="preview-frame hidden" title="CV preview" sandbox=""></iframe>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="loading-overlay" class="loading-overlay hidden" aria-live="polite" aria-busy="false">
+    <div class="loading-card">
+      <div class="loading-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p id="loading-text">Processing...</p>
+      <span id="loading-elapsed" class="loading-elapsed" aria-live="off"></span>
+      <button class="ghost-btn btn-sm hidden" id="loading-cancel-btn" type="button">Cancel</button>
+    </div>
+  </div>
+
+  <dialog id="source-modal" class="modal" aria-labelledby="source-modal-title">
+    <div class="modal-card modal-wide">
+      <div class="modal-header"><h3 id="source-modal-title">Original CV text</h3><button class="ghost-btn" id="close-source-btn" type="button">Close</button></div>
+      <div class="modal-body"><pre id="source-modal-text" class="source-readonly"></pre></div>
+    </div>
+  </dialog>
+
+  <dialog id="settings-modal" class="modal" aria-labelledby="settings-title">
+    <div class="modal-card">
+      <div class="modal-header"><h3 id="settings-title">AI provider settings</h3><button class="ghost-btn" id="close-settings-btn" type="button">Close</button></div>
+      <div class="modal-body">
+        <div class="field"><label for="settings-provider">AI provider</label><select id="settings-provider" class="select-input"><option value="gemini">Google Gemini</option><option value="openrouter">OpenRouter</option></select></div>
+        <div class="field">
+          <div class="settings-status-row"><label for="settings-api-key">API key</label><span class="key-badge" id="settings-key-badge" data-state="warn">No API key set</span></div>
+          <div class="input-row">
+            <input id="settings-api-key" type="password" class="text-input" autocomplete="new-password" placeholder="Paste your API key" />
+            <button class="ghost-btn" id="toggle-key-btn" type="button">Show</button>
+            <button class="ghost-btn" id="fetch-models-btn" type="button">Load models</button>
+          </div>
+          <label class="checkbox-label" for="settings-remember-key"><input id="settings-remember-key" type="checkbox" /><span>Remember my API key on this device</span></label>
+          <p class="field-help">Leave unchecked to use your key only for this session. Check to save it on this device for future visits.</p>
+          <p class="field-help" id="settings-env-note"></p>
+        </div>
+        <div class="field">
+          <label for="settings-model">Model</label>
+          <select id="settings-model" class="select-input"></select>
+          <span class="inline-error" id="models-error" role="alert"></span>
+          <span class="inline-success" id="models-message" role="status"></span>
+        </div>
+        <div class="error-banner" id="settings-error" role="alert"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="ghost-btn danger-btn" id="delete-saved-key-btn" type="button" disabled>Remove saved key</button>
+        <button class="primary-btn" id="save-settings-btn" type="button">Save settings</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast hidden" role="status"><span id="toast-text"></span><button class="toast-close" id="toast-close-btn" type="button" aria-label="Dismiss notification"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+
+  <script src="js/core/dom.js?v=3"></script>
+  <script src="js/core/nav.js?v=2"></script>
+  <script src="js/core/bridge.js?v=2"></script>
+  <script src="js/features/auth.js?v=2"></script>
+  <script src="js/features/dashboard.js?v=2"></script>
+  <script src="js/features/import.js?v=5"></script>
+  <script src="js/features/sections.js?v=2"></script>
+  <script src="js/features/editor.js?v=2"></script>
+  <script src="js/features/assist.js?v=4"></script>
+  <script src="js/features/settings.js?v=4"></script>
+  <script src="js/features/job_fit.js?v=2"></script>
+  <script src="js/features/preview.js?v=2"></script>
+</body>
+</html>

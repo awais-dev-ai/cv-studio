@@ -1,0 +1,71 @@
+/* Design tokens, base reset, typography, focus rings, and motion rules. */
+:root {
+  color-scheme: dark;
+  --bg: #0a0f1a;
+  --surface: #111827;
+  --surface-2: #182235;
+  --surface-3: #1f2d45;
+  --surface-glass: rgb(17 24 39 / 94%);
+  --empty-bg: rgb(24 34 53 / 52%);
+  --field: #0c1322;
+  --border: #24324a;
+  --border-strong: #334666;
+  --text: #f1f5f9;
+  --label: #cbd5e1;
+  --muted: #94a3b8;
+  --accent: #34d399;
+  --accent-strong: #6ee7b7;
+  --accent-ink: #052e20;
+  --accent-dim: rgb(52 211 153 / 14%);
+  --accent-line: rgb(52 211 153 / 34%);
+  --info: #38bdf8;
+  --info-dim: rgb(56 189 248 / 12%);
+  --info-line: rgb(56 189 248 / 32%);
+  --warn: #fbbf24;
+  --warn-dim: rgb(251 191 36 / 13%);
+  --warn-line: rgb(251 191 36 / 36%);
+  --danger: #f87171;
+  --danger-text: #fecaca;
+  --danger-dim: rgb(248 113 113 / 12%);
+  --danger-line: rgb(248 113 113 / 40%);
+  --btn-h: 38px;
+  --btn-h-sm: 30px;
+  --pill-h: 32px;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --space: 1rem;
+  --dur-fast: 140ms;
+  --dur-med: 220ms;
+  --dur-slow: 320ms;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --font: Inter, "Segoe UI", sans-serif;
+  --topbar-h: 60px;
+  --rail-w: 224px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 14px/1.5 var(--font); }
+button, input, textarea, select { font: inherit; }
+button { transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h2, h3, h4, p { margin: 0; }
+h4 { margin: .5rem 0 .45rem; font-size: .84rem; }
+
+.hidden { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.full-width { width: 100%; }
+
+@keyframes pulse-dot { to { transform: translateY(-4px); opacity: .55; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes toast-in { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes view-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
