@@ -262,78 +262,83 @@ footer {
 }
 
 /* ==========================================================
-   PRINT — sidebar becomes a top block, not hidden
+   PRINT — keep full-height two-column sidebar without page gaps
    ========================================================== */
-@media print {
-  * {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-
-  .page {
-    display: block;
-    max-width: 100%;
-    min-height: 0;
-  }
-
-  #sidebar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: calc(var(--spacing-unit) * 3);
-    padding: calc(var(--spacing-unit) * 2) calc(var(--spacing-unit) * 3);
-  }
-
-  #sidebar > * {
-    margin-top: 0;
-  }
-
-  .photo {
-    width: calc(var(--photo-size) * 0.6);
-    height: calc(var(--photo-size) * 0.6);
-    font-size: 1.1rem;
-    margin-bottom: 0;
-  }
-
-  main {
-    padding-top: calc(var(--spacing-unit) * 2);
-  }
-
-  main section {
-    margin-bottom: calc(var(--spacing-unit) * 3);
-  }
-
-  main section,
-  .entry {
-    break-inside: avoid;
-  }
-}
-
-/* ---- Local adaptation: print page setup ---- */
 @page {
   size: A4;
   margin: 0;
 }
 
 @media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    font-size: 9.8pt;
+    line-height: 1.38;
+    background: linear-gradient(
+      to right,
+      var(--color-primary) 0 68mm,
+      var(--color-bg) 68mm 100%
+    );
+  }
+
   .page {
     display: grid;
-    grid-template-columns: var(--sidebar-width) 1fr;
+    grid-template-columns: 68mm 1fr;
     max-width: 100%;
-    min-height: 100vh;
+    min-height: auto;
+    align-items: start;
   }
 
   #sidebar {
     display: block;
-    padding: 14mm 8mm;
+    background: transparent;
+    padding: 11mm 7mm;
   }
 
   #sidebar section {
-    margin-top: calc(var(--spacing-unit) * 3);
+    margin-top: 14px;
+  }
+
+  .photo {
+    width: calc(var(--photo-size) * 0.72);
+    height: calc(var(--photo-size) * 0.72);
+    font-size: 1.25rem;
+    margin-bottom: 14px;
   }
 
   main {
-    padding: 12mm 10mm;
+    padding: 11mm 9mm;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  main section {
+    margin-bottom: 14px;
+  }
+
+  section h2,
+  .entry h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .entry + .entry {
+    margin-top: 10px;
+  }
+
+  .entry {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  p,
+  li {
+    orphans: 2;
+    widows: 2;
   }
 }
 
