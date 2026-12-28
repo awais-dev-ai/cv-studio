@@ -17,7 +17,7 @@
     });
   }
 
-  function exportAs(buttonId, kind, loadingText, extra) {
+  function exportAs(buttonId, kind, loadingText, extra, timeoutMs = 20000) {
     if (state.busy) return;
     if (!state.hasCv) {
       showNotice("Create or load a CV before exporting.", "error");
@@ -25,7 +25,7 @@
     }
     if (window.CVEditor) window.CVEditor.cancelPendingSync();
     setButtonBusy($(buttonId), true, "Preparing...");
-    showLoading(loadingText);
+    showLoading(loadingText, timeoutMs);
     downloadExport(kind, {
       ...extra,
       version_title: $("cv-version-title").value,
@@ -38,10 +38,10 @@
     emitAction("select_template", { template: event.target.value });
   });
   $("export-pdf-btn").addEventListener("click", () => {
-    exportAs("export-pdf-btn", "pdf", "Preparing your PDF...", { template: $("template-select").value });
+    exportAs("export-pdf-btn", "pdf", "Preparing your PDF...", { template: $("template-select").value }, 45000);
   });
   $("export-docx-btn").addEventListener("click", () => {
-    exportAs("export-docx-btn", "docx", "Preparing your DOCX...", {});
+    exportAs("export-docx-btn", "docx", "Preparing your DOCX...", {}, 20000);
   });
 
   window.addEventListener("cv-studio:unlock", unlockButtons);

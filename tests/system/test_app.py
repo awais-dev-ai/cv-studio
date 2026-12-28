@@ -22,6 +22,7 @@ def _asgi_request(
     json_body: dict[str, Any] | None = None,
     raw_body: bytes | None = None,
     content_type: str | None = None,
+    accept: str | None = None,
     cookies: dict[str, str] | None = None,
 ) -> tuple[int, dict[str, str], bytes]:
     """Invoke a FastAPI ASGI app directly in memory without external HTTP test clients."""
@@ -38,6 +39,8 @@ def _asgi_request(
     elif json_body is not None:
         headers.append((b"content-type", b"application/json"))
         headers.append((b"content-length", str(len(body_bytes)).encode("ascii")))
+    if accept:
+        headers.append((b"accept", accept.encode("ascii")))
     if cookies:
         cookie_str = "; ".join(f"{k}={v}" for k, v in cookies.items())
         headers.append((b"cookie", cookie_str.encode("ascii")))
@@ -235,6 +238,23 @@ def test_sse_build_stream_and_binary_docx_export(tmp_path: Path, monkeypatch):
     assert s == 200
     assert "wordprocessingml.document" in docx_headers.get("content-type", "")
     assert docx_bytes[:2] == b"PK"
+
+    # UI JSON-wrapped export bypasses download-manager extensions that hijack PDF fetch().
+    import base64
+
+    s_json, json_headers, json_raw = _asgi_request(
+        app,
+        "POST",
+        "/api/export/docx",
+        json_body={"cv_update": {"name": "Jane Doe", "skills": ["Python", "SQL"]}},
+        accept="application/json",
+        cookies=cookies,
+    )
+    assert s_json == 200
+    assert "application/json" in json_headers.get("content-type", "")
+    envelope = json.loads(json_raw)
+    assert envelope["filename"] == "jane_doe.docx"
+    assert base64.b64decode(envelope["data_b64"])[:2] == b"PK"
 
     # Debounced update_cv skips preview rendering by default.
     s, _, upd_raw = _asgi_request(

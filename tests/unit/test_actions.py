@@ -527,3 +527,13 @@ def test_session_store_isolates_evicts_and_deletes():
     store.delete(sid3)
     _, _, _, s3_new = store.get_or_create(sid3)
     assert s3_new
+
+
+def test_execute_export_rejects_empty_pdf(monkeypatch):
+    from cv_builder.ui.export_actions import execute_export
+
+    monkeypatch.setattr("cv_builder.ui.export_actions.render_cv_pdf", lambda *a, **kw: b"")
+    data, filename, error = execute_export(
+        {"cv": empty_cv(), "theme": "ats", "filename": "empty.pdf"}, "pdf"
+    )
+    assert data is None and filename == "" and error

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import json
 import logging
 import os
@@ -27,7 +28,7 @@ from cv_builder.ui.assist_actions import (
 )
 from cv_builder.ui.build_actions import handle_build_action, prepare_build, start_build_sse
 from cv_builder.ui.errors import user_facing_error
-from cv_builder.ui.export_actions import export_cv_bytes
+from cv_builder.ui.export_actions import execute_export, prepare_export
 from cv_builder.ui.pdf_import import extract_pdf_text, max_pdf_bytes
 from cv_builder.ui.sessions import COOKIE_NAME, SessionStore, build_state_payload
 from cv_builder.ui.settings_actions import handle_settings_action
@@ -310,19 +311,32 @@ def create_app(
             with lock:
                 if not state.get("user"):
                     return None, "", "Please sign in to export your CV.", True
-                data, filename, error_msg = export_cv_bytes(state, payload, kind)
-                return data, filename, error_msg, False
+                snapshot, err = prepare_export(state, payload, kind)
+                if err or snapshot is None:
+                    return None, "", err or "Export failed.", False
+            data, filename, error_msg = execute_export(snapshot, kind)
+            return data, filename, error_msg, False
 
         data, filename, error_msg, unauth = await run_in_threadpool(_run_export)
         if unauth:
             return JSONResponse({"error": error_msg}, status_code=401)
         if error_msg or data is None:
             return JSONResponse({"error": error_msg or "Export failed."}, status_code=400)
-        response = Response(
-            content=data,
-            media_type=_EXPORT_MEDIA_TYPES[kind],
-            headers={"Content-Disposition": f'attachment; filename="{filename}"'},
-        )
+        wants_json = "application/json" in request.headers.get("accept", "").lower()
+        if wants_json:
+            response: Response = JSONResponse(
+                {
+                    "filename": filename,
+                    "mime_type": _EXPORT_MEDIA_TYPES[kind],
+                    "data_b64": base64.b64encode(data).decode("ascii"),
+                }
+            )
+        else:
+            response = Response(
+                content=data,
+                media_type=_EXPORT_MEDIA_TYPES[kind],
+                headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+            )
         if is_new:
             _set_session_cookie(response, sid)
         return response

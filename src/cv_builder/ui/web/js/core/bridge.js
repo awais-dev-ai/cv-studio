@@ -119,12 +119,37 @@ window.CVStudio = (function () {
     return match ? match[1] : fallback;
   }
 
+  function _bytesFromBase64(b64) {
+    const binary = window.atob(String(b64 || ""));
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  }
+
+  function _isValidExportBytes(bytes, kind) {
+    if (!bytes || !bytes.length) return false;
+    if (kind === "pdf") {
+      return (
+        bytes.length >= 4 &&
+        bytes[0] === 0x25 && // %
+        bytes[1] === 0x50 && // P
+        bytes[2] === 0x44 && // D
+        bytes[3] === 0x46    // F
+      );
+    }
+    return true;
+  }
+
   async function downloadExport(kind, payload) {
     try {
+      // Request JSON-wrapped bytes so PDF download-manager extensions cannot hijack fetch().
       const response = await fetch(`/api/export/${kind}`, {
         method: "POST",
         credentials: "same-origin",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
         body: JSON.stringify(payload || {}),
       });
       if (!response.ok) {
@@ -132,17 +157,36 @@ window.CVStudio = (function () {
         showNotice(err.error || "Could not export your CV. Please try again.", "error");
         return false;
       }
-      const blob = await response.blob();
-      const filename = _filenameFromHeader(
-        response.headers.get("Content-Disposition"),
-        `cv.${kind}`
-      );
+      let filename = `cv.${kind}`;
+      let blob;
+      const contentType = (response.headers.get("Content-Type") || "").toLowerCase();
+      if (contentType.includes("application/json")) {
+        const body = await response.json();
+        const bytes = _bytesFromBase64(body.data_b64);
+        if (!_isValidExportBytes(bytes, kind)) {
+          showNotice("Exported file was empty or invalid. Please try again.", "error");
+          return false;
+        }
+        filename = body.filename || filename;
+        blob = new Blob([bytes], { type: body.mime_type || "application/octet-stream" });
+      } else {
+        const raw = new Uint8Array(await response.arrayBuffer());
+        if (!_isValidExportBytes(raw, kind)) {
+          showNotice("Exported file was empty or invalid. Please try again.", "error");
+          return false;
+        }
+        filename = _filenameFromHeader(response.headers.get("Content-Disposition"), filename);
+        blob = new Blob([raw], { type: contentType || "application/octet-stream" });
+      }
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
       link.download = filename;
+      link.style.display = "none";
+      document.body.appendChild(link);
       link.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
       showNotice(`Downloaded ${filename}`);
       return true;
     } catch {
