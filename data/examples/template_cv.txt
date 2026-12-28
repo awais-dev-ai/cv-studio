@@ -1,0 +1,16 @@
+FULL NAME
+email@example.com | +1 000-000-0000 | City, Country | linkedin.com/in/yourprofile
+
+PROFESSIONAL SUMMARY
+Write 2-3 sentences summarizing your role, years of experience, and key strengths.
+
+SKILLS
+Skill 1, Skill 2, Skill 3, Skill 4
+
+EXPERIENCE
+Company Name | Job Title | Start Year - End Year
+- Key achievement or responsibility with measurable impact.
+- Another achievement or project you led.
+
+EDUCATION
+Degree | University Name | Start Year - End Year

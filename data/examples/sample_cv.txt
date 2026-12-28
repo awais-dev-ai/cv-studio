@@ -1,0 +1,16 @@
+JANE DOE
+jane@example.com | +1 555-0100 | San Francisco, CA | linkedin.com/in/janedoe
+
+PROFESSIONAL SUMMARY
+Software engineer with 8 years of experience building Python services and data platforms. Led a team of 5 engineers to cut API latency by 40 percent. Skilled in SQL, Docker, and AWS.
+
+SKILLS
+Python, SQL, Docker, AWS, Kubernetes, CI/CD, Terraform, data modeling, mentoring
+
+EXPERIENCE
+Acme Corp | Senior Software Engineer | 2020-Present
+- Built Python services used by 2 million customers and reduced latency by 40 percent.
+- Led a team of 5 engineers and improved deployment frequency from weekly to daily.
+
+EDUCATION
+BS Computer Science | State University | 2013-2017
